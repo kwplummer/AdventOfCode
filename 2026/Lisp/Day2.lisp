@@ -49,7 +49,7 @@ Stop when list empty"
   (loop with steps = 0 with current = #\r with remaining = (coerce (str:trim input) 'list)
         while remaining
         for max-dist = (gethash current *dist*)
-        for next = (first (remove-if-not (lambda (c) (find c remaining)) max-dist))
+        for next = (find-if (lambda (c) (find c remaining)) max-dist)
         do (incf steps (move current next))
            (setf current next)
            (setf remaining (delete current remaining :count 1))

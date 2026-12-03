@@ -15,7 +15,6 @@ class Day2Test {
 
     @Test
     internal fun partOne() = File("../input/day2.txt").readText().trim()
-        .also { println(it) }
         .toList()
         .fold(0 to 'r') { state, next ->
             state.first + distance(state.second, next) to next
@@ -31,4 +30,8 @@ class Day2Test {
             state.first + distance(state.second, next) to next
         }.first
         .let { println(it) }
+
+    @Test
+    internal fun partTwoLmao() = println((File("../input/day2.txt").readText().trim().length * 6 - 5))
+
 }

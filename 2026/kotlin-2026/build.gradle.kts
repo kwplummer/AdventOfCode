@@ -17,6 +17,7 @@ dependencies {
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.9.0")
     implementation(kotlin("stdlib-jdk8"))
     implementation("org.apache.commons", "commons-lang3", "3.12.0")
+    testImplementation(kotlin("test"))
 }
 
 tasks.getByName<Test>("test") {
